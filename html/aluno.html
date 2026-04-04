@@ -1,26 +1,75 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title>Boletim do Aluno</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boletim | Sistema Escolar</title>
     <link rel="stylesheet" href="../css/aluno.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-
 <body>
-    <h1>Meu Boletim</h1>
+    <div class="dashboard">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h2>Meu Boletim</h2>
+                </div>
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="usuarioLogado"></span>
+                    <button id="btnLogout" class="btn-logout">
+                        <i class="fas fa-sign-out-alt"></i> Sair
+                    </button>
+                </div>
+            </div>
+        </header>
 
-    <table id="tabelaBoletim" border="1">
-        <thead>
-            <tr>
-                <th>Materia</th>
-                <th>Notas</th>
-                <th>Faltas</th>
-                <th>Situação</th>
-            </tr>
-        </thead>
-        <tbody></tbody>
-    </table>
+        <main class="main-content">
+            <div class="container">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Desempenho Acadêmico</h3>
+                    </div>
+                    <div class="table-container">
+                        <table id="tabelaBoletim">
+                            <thead>
+                                <tr>
+                                    <th><i class="fas fa-book"></i> Matéria</th>
+                                    <th><i class="fas fa-star"></i> Nota</th>
+                                    <th><i class="fas fa-calendar-times"></i> Faltas</th>
+                                    <th><i class="fas fa-flag-checkered"></i> Situação</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="4" class="loading">Carregando boletim...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
 
-    <script src="../dist/src/alunos.js"></script>
+                <div class="info-card">
+                    <div class="info-item">
+                        <i class="fas fa-info-circle"></i>
+                        <p>Média mínima para aprovação: <strong>7.0</strong></p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <p>Ano Letivo: <strong>2026</strong></p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>© 2026 Sistema Escolar - Todos os direitos reservados</p>
+        </footer>
+    </div>
+
+    <script src="../dist/src/aluno.js"></script>
 </body>
 </html>

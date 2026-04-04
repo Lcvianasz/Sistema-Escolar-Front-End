@@ -1,86 +1,86 @@
 <!DOCTYPE html>
-
 <html lang="pt-BR">
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<meta name="description" content="Painel administrativo do sistema escolar">
-<meta name="author" content="Lucas Viana Souza">
-
-<title>Painel Administrativo | Sistema Escolar</title>
-
-<link rel="stylesheet" href="../css/admin.css">
-
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
-
+    <title>Admin | Sistema Escolar</title>
+    <link rel="stylesheet" href="../css/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-
 <body>
+    <div class="dashboard">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h2>Admin - Sistema Escolar</h2>
+                </div>
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="usuarioLogado"></span>
+                    <button id="bntLogout" class="btn-logout">
+                        <i class="fas fa-sign-out-alt"></i> Sair
+                    </button>
+                </div>
+            </div>
+        </header>
 
-```
-<!-- HEADER -->
-<header class="topo">
-    <div class="topo-container">
-        <h1>Sistema Escolar</h1>
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container">
+                <!-- Form Card -->
+                <div class="card form-card">
+                    <div class="card-header">
+                        <i class="fas fa-user-plus"></i>
+                        <h3>Cadastrar Aluno</h3>
+                    </div>
+                    <form id="formAluno">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fas fa-user"></i> Nome</label>
+                                <input type="text" id="nome" placeholder="Digite o nome completo" required>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-calendar-alt"></i> Idade</label>
+                                <input type="number" id="idade" placeholder="Idade" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fas fa-envelope"></i> Email</label>
+                                <input type="email" id="email" placeholder="email@exemplo.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-id-card"></i> Matrícula</label>
+                                <input type="text" id="matricula" placeholder="Nº da matrícula" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-save"></i> Cadastrar Aluno
+                        </button>
+                    </form>
+                </div>
 
-        <nav>
-            <span id="usuarioLogado"></span>
-            <button id="btnLogout">Sair</button>
-        </nav>
+                <!-- List Card -->
+                <div class="card list-card">
+                    <div class="card-header">
+                        <i class="fas fa-users"></i>
+                        <h3>Lista de Alunos</h3>
+                    </div>
+                    <div class="table-container">
+                        <ul id="listaAluno" class="aluno-list"></ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>© 2026 Sistema Escolar - Todos os direitos reservados</p>
+        </footer>
     </div>
-</header>
 
-<main class="container">
-
-    <section class="card">
-        <header>
-            <h2>Cadastrar Aluno</h2>
-        </header>
-
-        <form id="formAluno">
-
-            <div class="form-group">
-                <label for="nome">Nome</label>
-                <input type="text" id="nome" required placeholder="Digite o nome">
-            </div>
-
-            <div class="form-group">
-                <label for="idade">Idade</label>
-                <input type="number" id="idade" required placeholder="Digite a idade">
-            </div>
-
-            <div class="form-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" required placeholder="Digite o email">
-            </div>
-
-            <div class="form-group">
-                <label for="matricula">Matrícula</label>
-                <input type="text" id="matricula" required placeholder="Digite a matrícula">
-            </div>
-
-            <button type="submit">Salvar</button>
-
-        </form>
-    </section>
-
-    <section class="card">
-        <header>
-            <h2>Lista de Alunos</h2>
-        </header>
-
-        <ul id="listaAlunos"></ul>
-    </section>
-
-</main>
-
-<footer class="rodape">
-    <p>© 2026 - Sistema Escolar</p>
-</footer>
-
-<script src="../dist/src/admin.js"></script>
-
+    <script src="../dist/src/admin.js"></script>
 </body>
 </html>
