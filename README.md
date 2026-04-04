@@ -1,70 +1,142 @@
-🎨 Sistema Escolar - Frontend
+# 🎨 Sistema Escolar - Frontend
 
-Frontend de um sistema escolar desenvolvido com HTML, CSS e TypeScript, consumindo uma API REST construída com Spring Boot.
+Frontend de um sistema escolar desenvolvido com **HTML, CSS e TypeScript**, consumindo uma API REST construída com **Spring Boot**.
 
-🚀 Tecnologias utilizadas
-🌐 HTML5
-🎨 CSS3
-🟦 TypeScript
-🔗 Fetch API
-⚡ Live Server
-📁 Estrutura do projeto
+---
+
+## 🚀 Tecnologias utilizadas
+
+- 🌐 HTML5  
+- 🎨 CSS3  
+- 🟦 TypeScript  
+- 🔗 Fetch API  
+- ⚡ Live Server  
+
+---
+
+## 📁 Estrutura do projeto
+
+
 frontend/
-├── html/
-├── css/
-├── src/       (TypeScript)
-├── dist/      (JavaScript compilado)
-🧠 Arquitetura
+├── html/ # Páginas da aplicação
+├── css/ # Estilos
+├── src/ # Código TypeScript
+├── dist/ # JavaScript compilado
 
-O frontend consome uma API REST seguindo o padrão:
+
+---
+
+## 🧠 Arquitetura
+
+O frontend segue o modelo de consumo de API REST:
+
 
 Frontend → API (Spring Boot) → Banco de Dados
-⚙️ Funcionalidades
-🔐 Login
-✅ Autenticação simulada
-✅ Armazenamento no localStorage
-✅ Controle de acesso por perfil (ADMIN)
-👨‍💼 Painel Admin
-✅ Listagem de alunos
-✅ Cadastro de alunos
-✅ Exclusão de alunos
-✅ Logout
-👨‍🎓 Área do Aluno (em desenvolvimento)
-🔄 Visualização de disciplinas
-🔄 Visualização de notas
-🔄 Status (Aprovado/Reprovado)
-🔗 Integração com API
+
+
+---
+
+## ⚙️ Funcionalidades
+
+### 🔐 Autenticação
+- ✅ Login simulado
+- ✅ Armazenamento no `localStorage`
+- ✅ Controle de acesso por perfil (ADMIN / PROFESSOR)
+
+---
+
+### 👨‍💼 Painel Admin
+- ✅ Listagem de alunos  
+- ✅ Cadastro de alunos  
+- ✅ Exclusão de alunos  
+- ✅ Logout  
+
+---
+
+### 👨‍🏫 Painel do Professor
+- ✅ Visualização de disciplinas  
+- ✅ Listagem de alunos  
+- ✅ Lançamento de notas  
+- 🔄 Filtros por disciplina (em melhoria)  
+
+---
+
+### 👨‍🎓 Área do Aluno *(em desenvolvimento)*
+- 🔄 Visualização de disciplinas  
+- 🔄 Visualização de notas  
+- 🔄 Status (Aprovado/Reprovado)  
+
+---
+
+## 🔗 Integração com API
 
 A aplicação consome o backend em:
 
+
 http://localhost:8080
-▶️ Como executar o projeto
-1️⃣ Instalar dependências (se houver)
-npm install
-2️⃣ Compilar TypeScript
+
+
+---
+
+## ▶️ Como executar o projeto
+
+### 1️⃣ Clonar o repositório
+
+git clone https://github.com/Lcvianasz/Sistema-Escolar-Front-End.git
+
+
+### 2️⃣ Acessar a pasta
+
+cd Sistema-Escolar-Front-End
+
+
+### 3️⃣ Compilar TypeScript
+
 npx tsc
-3️⃣ Rodar o servidor
+
+
+### 4️⃣ Rodar o projeto
+
 npx live-server
 
-📌 Observações importantes
-O backend deve estar rodando na porta 8080
-Certifique-se que o CORS está habilitado
-O login atual é simulado (sem JWT)
 
-🧪 Testes
+---
 
-Teste login como admin
-Teste cadastro de alunos
-Teste exclusão
-Verifique chamadas no console do navegador
+## 📌 Observações importantes
 
-🚧 Próximas melhorias
-🔐 Integração com autenticação real (JWT)
-👨‍🎓 Tela do aluno completa
-📊 Exibição de boletim
-🎨 Melhorias de UI/UX
-📱 Responsividade
-🔄 Tratamento de erros
-💡 Observação
+- O backend deve estar rodando na porta **8080**
+- Certifique-se que o **CORS está habilitado**
+- O login atual é **simulado (sem JWT)**
 
-Este frontend faz parte de um sistema Full Stack, com backend disponível separadamente.
+---
+
+## 🧪 Testes
+
+- ✔ Testar login como admin  
+- ✔ Testar cadastro de alunos  
+- ✔ Testar exclusão de alunos  
+- ✔ Testar lançamento de notas (professor)  
+- ✔ Verificar chamadas no console do navegador  
+
+---
+
+## 🚧 Próximas melhorias
+
+- 🔐 Autenticação real com JWT  
+- 👨‍🎓 Tela do aluno completa  
+- 📊 Exibição de boletim  
+- 🎨 Melhorias de UI/UX  
+- 📱 Responsividade  
+- 🔄 Tratamento de erros  
+
+---
+
+## 💡 Sobre o projeto
+
+Este frontend faz parte de um sistema **Full Stack**, com backend desenvolvido em **Spring Boot**.
+
+---
+
+## 👨‍💻 Autor
+
+Desenvolvido por **Lucas Viana Souza**
