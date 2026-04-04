@@ -1,4 +1,5 @@
 "use strict";
+//export {};
 var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -9,10 +10,11 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
     });
 };
 const apiUrl = "http://localhost:8080/auth/login";
-const btn = document.getElementById("btnLogin");
-btn.addEventListener("click", login);
-function login() {
+const formLogin = document.getElementById("formLogin");
+formLogin.addEventListener("submit", login);
+function login(event) {
     return __awaiter(this, void 0, void 0, function* () {
+        event.preventDefault();
         const email = document.getElementById("email").value;
         const senha = document.getElementById("senha").value;
         if (!email || !senha) {
@@ -35,25 +37,22 @@ function login() {
             localStorage.setItem("usuario", JSON.stringify(data));
             localStorage.setItem("role", data.role);
             alert("Login realizado com sucesso!");
-            redirecionar(data.role);
+            if (data.role === "ADMIN") {
+                window.location.href = "admin.html";
+            }
+            else if (data.role === "ALUNO") {
+                window.location.href = "aluno.html";
+            }
+            else if (data.role === "PROFESSOR") {
+                window.location.href = "professor.html";
+            }
+            else {
+                alert("Tipo de usuario desconhecido");
+            }
         }
         catch (error) {
-            console.error("Error", error);
-            alert("Error ao consnectar no servidor!");
+            console.error(error);
+            alert("Erro ao conectar no servidor!");
         }
     });
-}
-function redirecionar(role) {
-    if (role === "ADMIN") {
-        window.location.href = "admin.html";
-    }
-    else if (role === "ALUNO") {
-        window.location.href = "alunos.html";
-    }
-    else if (role === "PROFESSOR") {
-        window.location.href = "professor.html";
-    }
-    else {
-        alert("Tipo de usuario desconhecido");
-    }
 }

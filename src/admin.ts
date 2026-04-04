@@ -1,5 +1,7 @@
 console.log("Admin Carreagado!");
 
+export {};
+
 const apiAlunos = "http://localhost:8080/alunos";
 
 const form = document.getElementById("formAluno") as HTMLFormElement;

@@ -1,31 +1,35 @@
+//export {};
+
 const apiUrl = "http://localhost:8080/auth/login";
 
-const btn = document.getElementById("btnLogin") as HTMLButtonElement;
+const formLogin = document.getElementById("formLogin") as HTMLFormElement;
+formLogin.addEventListener("submit", login);
 
-btn.addEventListener("click",login);
+async function login(event: Event) {
+    event.preventDefault();
 
-async function login() {
     const email = (document.getElementById("email") as HTMLInputElement).value;
     const senha = (document.getElementById("senha") as HTMLInputElement).value;
 
-    if (!email || !senha){
+    if (!email || !senha) {
         alert("preencha todos os campos!");
         return;
     }
 
     try {
-        const response = await fetch (apiUrl, {
+        const response = await fetch(apiUrl, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({email, senha})
+            body: JSON.stringify({ email, senha })
         });
 
-        if (!response.ok){
-            alert("Email ou senha inválidos")
+        if (!response.ok) {
+            alert("Email ou senha inválidos");
             return;
         }
+
         const data = await response.json();
 
         localStorage.setItem("usuario", JSON.stringify(data));
@@ -33,22 +37,18 @@ async function login() {
 
         alert("Login realizado com sucesso!");
 
-        redirecionar(data.role);
-    }
-    catch(error) {
-        console.error("Error", error);
-        alert("Error ao consnectar no servidor!");
-    }
-}
+        if (data.role === "ADMIN" || data.role === "admin" || data.role === "Admin") {
+            window.location.href = "admin.html";
+        } else if (data.role === "ALUNO" || data.role === "aluno" || data.role === "Aluno") {
+            window.location.href = "aluno.html";
+        } else if (data.role === "PROFESSOR" || data.role === "professor" || data.role === "Professor") {
+            window.location.href = "professor.html";
+        } else {
+            alert("Tipo de usuario desconhecido: " + data.role);
+        }
 
-function redirecionar(role: string){
-    if (role === "ADMIN"){
-        window.location.href = "admin.html";
-    } else if (role === "ALUNO"){
-        window.location.href = "alunos.html";
-    } else if (role === "PROFESSOR"){
-        window.location.href = "professor.html";
-    } else {
-        alert("Tipo de usuario desconhecido");
+    } catch (error) {
+        console.error(error);
+        alert("Erro ao conectar no servidor!");
     }
 }

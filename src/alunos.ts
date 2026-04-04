@@ -1,3 +1,5 @@
+export {};
+
 const alunoId = 1; // depois você pode pegar do login
 
 async function carregarBoletim() {
