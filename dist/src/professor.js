@@ -1,3 +1,4 @@
+"use strict";
 var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -28,15 +29,12 @@ if (usuarioLogadoObj.role !== "PROFESSOR") {
     }
     throw new Error("Acesso negado");
 }
-// ---------------- UI HEADER ----------------
 const usuarioLogadoProf = document.getElementById("usuarioLogado");
 if (usuarioLogadoProf) {
     usuarioLogadoProf.textContent =
         `${(_a = usuarioLogadoObj.nome) !== null && _a !== void 0 ? _a : usuarioLogadoObj.email} (Professor)`;
 }
-// ---------------- ESTADO ----------------
 let professorId = null;
-// ---------------- API ----------------
 function buscarProfessorPorEmail(email) {
     return __awaiter(this, void 0, void 0, function* () {
         try {
@@ -67,7 +65,7 @@ function buscarDisciplinasDoProfessor() {
         }
     });
 }
-function listarAlunos() {
+function listarAlunosAPI() {
     return __awaiter(this, void 0, void 0, function* () {
         try {
             const response = yield fetch(`${API_URL}/alunos?size=100`);
@@ -141,7 +139,7 @@ function carregarSelectAlunos() {
         const select = document.getElementById("aluno");
         if (!select)
             return;
-        const alunos = yield listarAlunos();
+        const alunos = yield listarAlunosAPI();
         select.innerHTML = '<option value="">Selecione um aluno</option>';
         alunos.forEach(a => {
             const option = document.createElement("option");
@@ -237,4 +235,3 @@ function inicializar() {
     });
 }
 inicializar();
-export {};

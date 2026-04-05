@@ -1,5 +1,3 @@
-export {};
-
 const API_URL = "http://localhost:8080";
 
 interface Usuario {
@@ -56,8 +54,6 @@ if (usuarioLogadoObj.role !== "PROFESSOR") {
     throw new Error("Acesso negado");
 }
 
-// ---------------- UI HEADER ----------------
-
 const usuarioLogadoProf = document.getElementById("usuarioLogado");
 
 if (usuarioLogadoProf) {
@@ -65,11 +61,8 @@ if (usuarioLogadoProf) {
         `${usuarioLogadoObj.nome ?? usuarioLogadoObj.email} (Professor)`;
 }
 
-// ---------------- ESTADO ----------------
 
 let professorId: number | null = null;
-
-// ---------------- API ----------------
 
 async function buscarProfessorPorEmail(email: string): Promise<Professor | null> {
     try {
@@ -95,7 +88,7 @@ async function buscarDisciplinasDoProfessor(): Promise<Disciplina[]> {
     }
 }
 
-async function listarAlunos(): Promise<Aluno[]> {
+async function listarAlunosAPI(): Promise<Aluno[]> {
     try {
         const response = await fetch(`${API_URL}/alunos?size=100`);
         if (!response.ok) return [];
@@ -174,7 +167,7 @@ async function carregarSelectAlunos() {
     const select = document.getElementById("aluno") as HTMLSelectElement | null;
     if (!select) return;
 
-    const alunos = await listarAlunos();
+    const alunos = await listarAlunosAPI();
 
     select.innerHTML = '<option value="">Selecione um aluno</option>';
 

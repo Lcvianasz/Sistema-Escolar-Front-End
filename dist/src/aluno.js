@@ -1,3 +1,4 @@
+"use strict";
 var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -17,14 +18,16 @@ function carregarBoletim() {
             tabela.innerHTML = "";
             dados.forEach((item) => {
                 const linha = document.createElement("tr");
+                // CORRIGIDO: Usando os campos corretos que o backend retorna
+                // backend retorna: disciplina, media, status
                 linha.innerHTML = `
-        <td>${item.materia}</td>
-        <td>${item.nota}</td>
-        <td>${item.faltas}</td>
-        <td style="color: ${item.situacao === "APROVADO" ? "green" : "red"}; font-weight: bold;">
-          ${item.situacao}
-        </td>
-      `;
+                <td>${item.disciplina}</td>
+                <td>${item.media.toFixed(1)}</td>
+                <td>--</td>
+                <td style="color: ${item.status === "APROVADO" ? "green" : "red"}; font-weight: bold;">
+                    ${item.status === "APROVADO" ? "✅ Aprovado" : "❌ Reprovado"}
+                </td>
+            `;
                 tabela.appendChild(linha);
             });
         }
@@ -34,4 +37,3 @@ function carregarBoletim() {
     });
 }
 carregarBoletim();
-export {};

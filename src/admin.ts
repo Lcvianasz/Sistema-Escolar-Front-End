@@ -1,6 +1,6 @@
 console.log("Admin Carreagado!");
 
-export {};
+//export {};
 
 const apiAlunos = "http://localhost:8080/alunos";
 

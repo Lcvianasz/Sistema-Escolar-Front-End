@@ -37,17 +37,17 @@ function login(event) {
             localStorage.setItem("usuario", JSON.stringify(data));
             localStorage.setItem("role", data.role);
             alert("Login realizado com sucesso!");
-            if (data.role === "ADMIN") {
+            if (data.role === "ADMIN" || data.role === "admin" || data.role === "Admin") {
                 window.location.href = "admin.html";
             }
-            else if (data.role === "ALUNO") {
+            else if (data.role === "ALUNO" || data.role === "aluno" || data.role === "Aluno") {
                 window.location.href = "aluno.html";
             }
-            else if (data.role === "PROFESSOR") {
+            else if (data.role === "PROFESSOR" || data.role === "professor" || data.role === "Professor") {
                 window.location.href = "professor.html";
             }
             else {
-                alert("Tipo de usuario desconhecido");
+                alert("Tipo de usuario desconhecido: " + data.role);
             }
         }
         catch (error) {
